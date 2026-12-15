@@ -25,7 +25,7 @@
 <h1>マーケット一覧（厳選・集計）</h1>
 <div class="updated" id="updated">読み込み中…</div>
 <table>
-  <thead><tr><th class="name">指標</th><th>現在値</th><th>前日比</th><th>1週間</th><th>1ヶ月</th><th>年初来</th></tr></thead>
+  <thead><tr><th class="name">指標</th><th>現在値</th><th>前日比</th><th>1年</th><th>5年(年率)</th><th>10年(年率)</th></tr></thead>
   <tbody id="rows"></tbody>
 </table>
 <div class="note">※遅延データ。投資判断はご自身の責任でお願いします。</div>
@@ -41,7 +41,7 @@ fetch('market.json?t='+Date.now()).then(function(r){return r.json();}).then(func
   var html='';
   d.rows.filter(function(r){return KEEP.indexOf(r.name)>=0;}).forEach(function(r){
     var label=r.name.replace('（生活必需品）','').replace('（ヘルスケア）','').replace('（公益）','').replace('金（ドル/oz）','金'); html+='<tr><td class="name">'+label+'</td><td>'+r.value+'</td>'
-      +pct(r.d1)+pct(r.w1)+pct(r.m1)+pct(r.ytd)+'</tr>'; });
+      +pct(r.d1)+pct(r.y1)+pct(r.y5)+pct(r.y10)+'</tr>'; });
   document.getElementById('rows').innerHTML=html;
 }).catch(function(){document.getElementById('updated').textContent='データの読み込みに失敗しました。';});
 </script>
