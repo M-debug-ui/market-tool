@@ -23,7 +23,7 @@
 <div class="updated" id="updated">読み込み中…</div>
 <table>
   <thead>
-    <tr><th class="name">指標</th><th>現在値</th><th>前日比</th><th>1週間</th><th>1ヶ月</th><th>年初来</th></tr>
+    <tr><th class="name">指標</th><th>現在値</th><th>前日比</th><th>1年</th><th>5年(年率)</th><th>10年(年率)</th></tr>
   </thead>
   <tbody id="rows"></tbody>
 </table>
@@ -51,7 +51,7 @@ fetch('market.json?t=' + Date.now())
         lastGroup = row.group;
       }
       html += '<tr><td class="name">' + row.name + '</td><td>' + row.value + '</td>'
-        + pct(row.d1) + pct(row.w1) + pct(row.m1) + pct(row.ytd) + '</tr>';
+        + pct(row.d1) + pct(row.y1) + pct(row.y5) + pct(row.y10) + '</tr>';
     });
     document.getElementById('rows').innerHTML = html;
   })
