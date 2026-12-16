@@ -13,6 +13,7 @@
   th { background: #f4f4f4; }
   td.name, th.name { text-align: left; }
   .up { color: #c00; } .down { color: #06c; }
+  .asof { color:#888; font-size:10px; }
   .note { color: #666; font-size: 11px; margin-top: 4px; }
   @media (max-width: 480px) {
     body { font-size: 11px; margin: 2px; }
@@ -40,7 +41,9 @@ fetch('market.json?t='+Date.now()).then(function(r){return r.json();}).then(func
   document.getElementById('updated').textContent='更新：'+d.updated+'（JST・遅延データ）';
   var html='';
   d.rows.filter(function(r){return KEEP.indexOf(r.name)>=0;}).forEach(function(r){
-    var label=r.name.replace('金（ドル/oz）','金'); html+='<tr><td class="name">'+label+'</td><td>'+r.value+'</td>'
+    var label=r.name.replace('金（ドル/oz）','金');
+    var asof=r.date?' <span class="asof">'+r.date.slice(5).replace('-','/')+'</span>':'';
+    html+='<tr><td class="name">'+label+asof+'</td><td>'+r.value+'</td>'
       +pct(r.d1)+pct(r.y1)+pct(r.y5)+pct(r.y10)+'</tr>'; });
   document.getElementById('rows').innerHTML=html;
 }).catch(function(){document.getElementById('updated').textContent='データの読み込みに失敗しました。';});
