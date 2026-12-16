@@ -15,6 +15,7 @@
   tr.group td { background: #eef3f8; font-weight: bold; text-align: left; }
   .up { color: #c00; }
   .down { color: #06c; }
+  .asof { color:#888; font-size:10px; }
   .note { color: #666; font-size: 12px; margin-top: 8px; line-height: 1.6; }
 </style>
 </head>
@@ -50,7 +51,8 @@ fetch('market.json?t=' + Date.now())
         html += '<tr class="group"><td colspan="6">' + row.group + '</td></tr>';
         lastGroup = row.group;
       }
-      html += '<tr><td class="name">' + row.name + '</td><td>' + row.value + '</td>'
+      var asof = row.date ? ' <span class="asof">' + row.date.slice(5).replace('-', '/') + '</span>' : '';
+      html += '<tr><td class="name">' + row.name + asof + '</td><td>' + row.value + '</td>'
         + pct(row.d1) + pct(row.y1) + pct(row.y5) + pct(row.y10) + '</tr>';
     });
     document.getElementById('rows').innerHTML = html;
